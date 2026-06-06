@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evento 5.0 — Web Unificada</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --red:#E8001A; --blue:#003B8E; --neon:#00F5FF; --gold:#FFD600;
+      --white:#F5F5F0; --dark:#0A0A14; --mid:#12122A;
+      --green:#00ff88; --dark2:#111811; --card:#141c14;
+      --border:#1f2e1f; --text:#d4e8d4; --muted:#6b8a6b; --accent:#c8ff00;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--dark);color:var(--white);font-family:'Space Mono',monospace;overflow-x:hidden;}
+    html{scroll-behavior:smooth;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(10,10,20,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,245,255,0.10);}
+    .nav-logo{font-family:'Bebas Neue';font-size:1.5rem;color:var(--neon);letter-spacing:3px;}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{color:var(--white);text-decoration:none;font-size:0.65rem;letter-spacing:2px;opacity:0.6;transition:all 0.2s;}
+    .nav-links a:hover{opacity:1;color:var(--neon);}
+
+    /* HERO */
+    .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 60px;border-bottom:1px solid var(--border);overflow:hidden;z-index:1;}
+    .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.18;filter:saturate(0.5);}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,15,10,0.3) 0%,rgba(10,15,10,0.95) 100%);}
+    .hero-content{position:relative;z-index:2;}
+    .hero-title{font-family:'Syne',sans-serif;font-size:clamp(60px,10vw,130px);font-weight:800;line-height:0.9;letter-spacing:-0.04em;color:#fff;margin-bottom:16px;}
+    .hero-title span{color:var(--green);display:block;}
+    .hero-sub{font-family:'Syne',sans-serif;font-size:clamp(18px,3vw,28px);font-weight:400;color:var(--muted);margin-bottom:50px;letter-spacing:0.05em;}
+
+    /* GALLERY */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+    .gallery-thumb{overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border);cursor:pointer;}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s,filter 0.4s;filter:saturate(0.8);}
+    .gallery-thumb:hover img{transform:scale(1.05);filter:saturate(1.1);}
+
+    /* SPEAKERS */
+    .speakers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;}
+    .speaker-card{background:var(--card);border:1px solid var(--border);overflow:hidden;position:relative;transition:border-color 0.3s;}
+    .speaker-card:hover{border-color:rgba(0,255,136,0.3);}
+    .speaker-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(0.7) contrast(1.05);transition:filter 0.4s;}
+    .speaker-card:hover .speaker-photo img{filter:saturate(1);}
+    .speaker-info{padding:24px 28px;}
+    .speaker-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;}
+    .speaker-role{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px;}
+
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;align-items:center;justify-content:center;padding:40px;}
+    .lightbox.active{display:flex;}
+    .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border:1px solid var(--border);}
+    .lightbox-close{position:absolute;top:24px;right:32px;font-family:'Syne',sans-serif;font-size:28px;color:var(--green);cursor:pointer;background:none;border:none;}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Evento 5.0</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#gallery">Galería</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"><img src="https://picsum.photos/1200/800" alt=""></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Colombia <span>5.0</span></h1>
+      <p class="hero-sub">Panel Fintech y Spiderman con IA</p>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Galería</h2>
+    <div class="gallery-grid">
+      <div class="gallery-thumb"><img src="https://picsum.photos/400/300?1" onclick="openLightbox(this.src)"></div>
+      <div class="gallery-thumb"><img src="https://picsum.photos/400/300?2" onclick="openLightbox(this.src)"></div>
+      <div class="gallery-thumb"><img src="https://picsum.photos/400/300?3" onclick="openLightbox(this.src)"></div>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <h2>Speakers</h2>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-photo"><img src="https://picsum.photos/300/400?4"></div>
+        <div class="speaker-info">
+          <div class="speaker-name">Ana Pérez</div>
+          <div class="speaker-role">Experta en IA</div>
+        </div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-photo"><img src="https://picsum.photos/300/400?5"></div>
+        <div class="speaker-info">
+          <div class="speaker-name">Carlos Gómez</div>
+          <div class="speaker-role">Fintech Innovador</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <script>
+    // Animaciones reveal
+    const reveals=document.querySelectorAll('.reveal');
+    const observer=new IntersectionObserver((entries)=>{
+      entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70);});
+    },{threshold:0.08});
+    reveals.forEach(el=>observer.observe(el));
+
+    // Lightbox
+    function openLightbox(src){
+      document.getElementById('lightbox-img').src=src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox(){
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+  </script>
+</body>
+</html>
